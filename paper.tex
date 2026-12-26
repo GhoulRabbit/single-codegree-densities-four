@@ -1,0 +1,794 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,needspace,fontspec,unicode-math,microtype}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\F}{\mathcal F}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\co}{\mathrm{co}}
+\newcommand{\Spec}{\overline{\Gamma}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathsf A}
+\newcommand{\gr}{\mathbb Z/r\mathbb Z}
+\newcommand{\sig}{\sigma}
+\newcommand{\hdeg}{\delta_3}
+\hypersetup{pdftitle={Single codegree Turán densities of 4-graphs},pdfauthor={Zirun Nie},pdflang={en}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Single codegree Turán densities of 4-graphs\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 27 December 2026
+\end{center}
+
+\noindent\textbf{Abstract.}
+We prove that the codegree Turán densities of single forbidden
+\(4\)-graphs are dense in \([0,1]\), answering a question of Mubayi
+and Zhao in uniformity four. The closure of these densities contains
+\(1/(r+1-rx)\) whenever it contains \(x\in[0,1/r]\), for every
+positive integer \(r\). Iterating these maps fills the interval.
+The construction uses a partition and labels on crossing
+pairs. One coincidence of labels forces a triple to be completed in a
+specified class, and a second coincidence shifts that class cyclically.
+We prove that these rules also exclude categorical products of hypergraphs
+above the threshold. The main obstruction is a family of rows that can
+be distinguished in different columns. Two operations on a largest such
+family force equal multiplicities for all \(r\) colors in a nonempty list
+of length less than \(r\).
+
+\section{Single forbidden hypergraphs}
+
+For a \(k\)-uniform hypergraph \(H\), or \(k\)-graph, write \(N_H(S)\)
+for the set of vertices completing a \((k-1)\)-set \(S\) to an edge.
+Put \(\delta_{k-1}(H)=\min_S|N_H(S)|\), including sets with no
+completion. The codegree Turán density of a finite \(k\)-graph \(F\)
+with at least one edge is
+\[
+ \gamma(F)=\lim_{n\to\infty}\frac{1}{n}
+ \max\{\delta_{k-1}(H): |V(H)|=n,\ H\text{ is }F\text{-free}\}.
+\]
+The limit exists by Mubayi and Zhao~\cite[Proposition 1.2]{MZ}.
+Let \(\Gamma_k\) be the set of these densities and \(\Spec_k\)
+its closure.
+
+Mubayi and Zhao~\cite[Section 5]{MZ} asked whether forbidding a
+single \(k\)-graph suffices to obtain a dense set of codegree densities.
+They had established denseness for finite forbidden families. Gao,
+Pikhurko, Rong and Sun~\cite{GPRS} have since realized every rational
+value in \([0,1)\) by a finite family. Xiao and Yang~\cite[Theorem 1.1]{XY}
+proved denseness for a single forbidden hypergraph for every \(k\ge5\).
+For \(k=4\), their Proposition A.1 gives intervals including
+\([0,1/6]\), \([1/3,d_*]\) with \(0.4201<d_*<0.4202\), and a left
+neighborhood of 1.
+
+\begin{theorem}\label{thm:main}
+We have \(\Spec_4=[0,1]\).
+\end{theorem}
+
+The new ingredient is a family of transformations in a fixed uniformity.
+
+\begin{theorem}\label{thm:transfer}
+Let \(r\ge1\) be an integer. If \(x\in\Spec_4\) and \(0\le x\le1/r\), then
+\[
+                 T_r(x)=\frac{1}{r+1-rx}\ \in\ \Spec_4.
+\]
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} from Theorem~\ref{thm:transfer}]
+The map \(T_r\) takes \([0,1/r]\) onto \([1/(r+1),1/r]\) and its
+derivative is at most \(1/r\) there. For \(y_0\in(0,1/2]\), choose \(r_1\ge 2\)
+so that \(y_0\) is in that image, and put \(y_1=T_{r_1}^{-1}(y_0)\).
+Repeat until zero is reached, or indefinitely. Since \(0\in\Gamma_4\),
+replacing \(y_j\) by zero and applying the first \(j\) maps in reverse
+order gives a member of \(\Spec_4\) within \(2^{-j}\) of \(y_0\).
+Each intermediate input is legal by monotonicity. This gives
+\([0,1/2]\subseteq\Spec_4\). The case \(r=1\) of the transfer,
+already known from Xiao and Yang~\cite[Theorem 2.3]{XY}, gives
+\(T_1(x)=1/(2-x)\). Its iterates take \([0,1/2]\) to the consecutive
+intervals \([j/(j+1),(j+1)/(j+2)]\) for \(j\ge0\).
+\end{proof}
+
+Theorem~\ref{thm:main} concerns approximation. The stronger conjecture
+of Gao, Pikhurko, Rong and Sun~\cite[Conjecture 1.2]{GPRS} asks for
+exact realization of every rational value by a single forbidden
+hypergraph. Li and Liu~\cite[Theorem 1.2]{LL} give an exact
+transformation from a finite forbidden family of codegree density
+\(a\) to a single forbidden hypergraph of density
+\(1-(1-a)/(1+q(1-a))\) for all integers \(q\) above a threshold
+depending on the family and uniformity. These values approach 1
+for fixed input. The maps in Theorem~\ref{thm:transfer} with
+\(r\ge2\) act on the closure and cover the lower half of the
+interval. The denseness question in uniformity three remains open.
+
+\subsection{The two completion rules}
+
+Consider first \(r=2\). We want to put a graph with codegree ratio
+\(x\) on a set \(B\), use a second set \(A\) to extend triples of
+\(B\), and force each half of \(B\) to have size at least the minimum
+codegree. With \(b=|B|/n\), the desired inequalities are
+\[
+                  d\le 1-b+xb,\qquad d\le b/2 .
+\]
+Balancing them gives \(d=1/(3-2x)\). If every triple formed
+by two vertices of \(A\) and one vertex of the first half of \(B\)
+can be completed only in that half, no triple of \(A\) can be
+completed in that half either.
+Imposing the same restriction for the second half would lose all
+edges with three vertices in \(A\).
+
+Instead, for each \(b_0\in B\) we partition \(A\) into many classes
+and impose the restriction just on pairs from the same class.
+Most triples of \(A\) can then be completed at most places in \(B\).
+The reverse test uses a partition of \(B\) for each \(a\in A\).
+Two vertices in the same half which agree in this test force the
+completion to be in the other half. For \(r\) colors the reverse
+test advances one step around a cycle.
+
+In a categorical product a set of completions is a box. Disjoint
+boxes may be disjoint in just one coordinate, so their sizes give
+no direct analogue of the inequality \(d\le b/2\). We first isolate
+a coordinate in which two colors occur in the same column. A bounded
+sample of this coordinate lets us compare many columns on a common
+set of rows. The two tests then give two different ways of transporting
+distinctions between rows.
+
+
+\section{The construction and the product criterion}
+
+Fix \(r\ge1\), write \(I=\gr\), and let \(\sig(i)=i+1\).
+For now take \(x=\gamma(F)<1/r\) for a single \(4\)-graph \(F\)
+with at least one edge. Write
+\[
+            g=T_r(x),\qquad
+            1-rg+rxg=g,\qquad x<g<1/r .
+\]
+The strict inequalities follow from \(0\le x<1/r\).
+Let \(M\) be a large integer. Partition the vertices as
+\(A\cup B\), with \(B=\bigcup_{i\in I}B_i\) a disjoint union.
+We use \(\A\) as the color of \(A\) and \(i\) as the color of \(B_i\).
+For each \(b\in B\) choose a map \(f_b:A\to[M]\), and for each
+\(a\in A\) choose \(h_a:B\to[M]\). The following conditions on edges
+define a monotone class \(\C_M\), allowing all such partitions and maps.
+\begin{enumerate}
+\item There is no edge inside \(A\), and \(H[B]\) is \(F\)-free.
+\item For \(a_1a_2a_3 b\), the three values \(f_b(a_j)\) must be distinct.
+\item For \(a_1a_2 b_1 b_2\), the two \(B\)-vertices must have the
+same color, and \(h_{a_j}(b_1)\ne h_{a_j}(b_2)\) for \(j=1,2\).
+\item For \(a b_1 b_2 b_3\), whenever two \(B\)-vertices have the same
+color \(i\) and the same value under \(h_a\), the remaining vertex
+must have color \(\sig(i)\).
+\end{enumerate}
+Here and below letters \(a,b\) in an edge stand for vertices of
+\(A,B\), respectively. In particular, every completion in the following
+table has the indicated color.
+\begin{center}
+\begin{tabular}{lll}
+Triple & Coincidence & Completion \\ \hline
+\(a_1a_2 b\), \(b\in B_i\) & \(f_b(a_1)=f_b(a_2)\) & \(i\) \\
+\(a b_1 b_2\), \(b_1,b_2\in B_i\) & \(h_a(b_1)=h_a(b_2)\) & \(\sig(i)\)
+\end{tabular}
+\end{center}
+For the second row, the third condition first rules out every
+completion in \(A\).
+
+\begin{lemma}\label{lem:lower}
+For every fixed \(M\) there are \(n\)-vertex members of \(\C_M\) with
+minimum codegree at least \((g-3/M-o(1))n\).
+\end{lemma}
+\begin{proof}
+Give every \(B_i\) size \(gn+O(1)\) and put an \(F\)-free graph on
+\(B\) of minimum codegree at least \((x-o(1))|B|\). Choose all
+individual values of the maps independently and uniformly, and
+include every permitted crossing edge.
+
+A triple of \(A\) has expected completion count at least
+\((1-3/M)|B|\). For \(a_1a_2b\) with \(b\in B_i\), condition on
+the labels of the pairs already present. We can use every other vertex
+of \(B_i\) except those matching one of the two \(h\)-values, a loss
+of at most \(2/M\) in probability. For \(a b_1 b_2\), if the second
+row of the table applies, every unused vertex of the successor
+class is available.
+Otherwise we can use every other vertex of \(B\) whose \(h_a\)-value
+differs from the two given values. Finally a triple of \(B\)
+has at least \((x-o(1))|B|\) internal completions and in expectation
+at least \((1-3/M)|A|\) external ones. In all these counts the
+trials for distinct candidates are independent after the stated
+conditioning. A Chernoff bound and a union bound over the triples
+give the estimates simultaneously with an \(o(n)\) loss. The identity
+\(1-rg+rxg=g\) gives the claim.
+\end{proof}
+
+\paragraph{A finite example.}
+For \(x=0\), take \(F\) to be one edge, \(r\ge2\) and \(q\ge3\)
+prime. Index \(A\) and each \(B_i\) separately by the nonzero vectors
+of \(\mathbb F_q^2\). Set \(f_b(a)=h_a(b)=a\cdot b\) and include all
+permitted edges. The minimum codegree is exactly
+\((q-1)(q-2)\). Indeed, for a triple in \(A\), one class \(B_i\)
+provides all its vertices except those on at most three lines
+through zero. A triple in \(B\) has the same guarantee in \(A\),
+using only differences of vectors within the same color. For
+\(a_1a_2b\) use the class of \(b\), losing at most two affine lines
+of size \(q\) each. For \(a b_1 b_2\) use the successor class if
+the second coincidence holds. Otherwise use the class of \(b_1\),
+again avoiding at most two affine lines. These bounds suffice since
+\(q^2-1-2q\ge(q-1)(q-2)\). Three noncollinear vectors of one \(B_i\)
+attain equality, since each of the three distinct lines of forbidden
+vectors excludes \(q-1\) vertices of \(A\) and there is no edge in
+\(B\). Here the alphabet grows with \(q\). The random construction
+above keeps the alphabet fixed as \(n\) grows, as required below.
+
+In an ordinary member with positive limiting minimum codegree above
+\(x\), the set \(A\) must have linear size if \(B\) has linear size,
+by the restriction on \(B\). Both sets have linear size since there
+are no edges inside \(A\). Given \(b\in B_i\), the first row of the
+table forces \(|B_i|\) to be at least the minimum codegree. Then
+the second row forces the successor class to be present. Thus all
+\(r\) classes have this size bound. Together with the bound from
+\(B\) this gives the asymptotic upper bound \(g\).
+
+\subsection{Passing to one forbidden graph}
+
+For a finite nonempty list of \(4\)-graphs \(H_j\), their
+\emph{categorical product} has vertex set \(\prod_j V(H_j)\).
+Four tuples form an edge if they project onto an edge in every
+coordinate. A list of tuples is \emph{compatible} if the entries are
+distinct in each coordinate. The completions of a compatible triple
+are exactly the product of its projected neighborhoods.
+
+\begin{proposition}\label{prop:exclude}
+For every fixed \(M\) and \(\eps>0\) there is an \(n_0\) such that
+no product of \(4\)-graphs \(H_j\) with
+\[
+ n_j=|V(H_j)|\ge n_0,\qquad
+ \hdeg(H_j)\ge(g+\eps)n_j
+\]
+belongs to \(\C_M\). The bound \(n_0\) is independent of the number
+of factors.
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:transfer} from Proposition~\ref{prop:exclude}]
+We recall the product argument of Xiao and Yang~\cite[Lemma 2.1]{XY}.
+Take \(n_0\) as in the proposition and choose \(m\ge n_0\) sufficiently
+large in terms of \(\eps\). Take as a single forbidden graph \(P\)
+the product of one representative of each isomorphism type of
+\(m\)-vertex \(4\)-graph with minimum codegree at least \((g+\eps)m\).
+Here \(\eps\) is small, so the complete graph is a factor. Since
+\(P\notin\C_M\), every member of \(\C_M\) is \(P\)-free by
+monotonicity. Lemma~\ref{lem:lower} gives \(\gamma(P)\ge g-3/M\).
+
+In a sufficiently large graph of minimum codegree ratio at least
+\(g+2\eps\), a positive proportion of the \(m\)-sets induce graphs
+of minimum codegree at least \((g+\eps)m\). Indeed, condition on
+the vertices in each triple of sample positions and apply the
+hypergeometric tail bound to its remaining neighbors, then take a
+union bound. One of the finitely many factors has positive copy
+density. The complete multipartite subgraph theorem~\cite{Erdos}
+applied to the \(m\)-partite system of ordered copies gives a blow-up
+of that factor with \(|V(P)|\) vertices per class. This contains \(P\)
+by projection onto its factor. Thus \(\gamma(P)\le g+2\eps\).
+Let \(M\to\infty\) and \(\eps\to0\). This proves the assertion for
+\(x\in\Gamma_4\), \(x<1/r\). Continuity handles the closure below
+\(1/r\), and \(T_r(1/r)=1/r\).
+\end{proof}
+
+
+\section{One coordinate and a finite set of columns}
+
+For \(r=1\) Proposition~\ref{prop:exclude} follows immediately from the rule
+excluding edges inside \(A\). Indeed, the product contains a
+compatible triple in \(A\), by aligning three disjoint copies of
+\(F\) in the factors and taking one vertex of \(A\) in each copy.
+The whole completion box lies in \(B\). Its side in factor \(j\)
+has size at least \((g+\eps)n_j\), so the graph induced on that
+side has normalized minimum codegree at least
+\(1-(1-g-\eps)/(g+\eps)>x\). Each side contains \(F\) for large
+\(n_j\). Aligning the copies contradicts the restriction on \(B\).
+
+For \(r\ge2\) we prove Proposition~\ref{prop:exclude} by contradiction. Suppose
+there is a sequence of products in \(\C_M\) for which the least order
+of a factor tends to infinity and the stated codegree bound holds.
+Choose a fixed partition and maps witnessing membership for each product.
+
+\begin{lemma}\label{lem:distance}
+In every sufficiently late product there are two vertices of \(B\)
+of different colors which differ in a single coordinate.
+\end{lemma}
+\begin{proof}
+Both \(A\) and \(B\) contain compatible lists of arbitrarily large
+fixed length. For \(B\), align disjoint edges in all factors. For \(A\),
+use disjoint copies of \(F\), available since \(g>x\), and use the
+restriction on \(B\). These arguments survive deleting a bounded
+number of entries in each coordinate. In particular, given an
+\(a\in A\), choose a long compatible list in \(B\) avoiding all its
+coordinates. Two entries agree in color and under \(h_a\). Completing
+the triple gives a different color in \(B\).
+
+Take a pair \(b,c\in B\) of distinct colors at minimum Hamming
+distance and write \(J\) for the set of differing coordinates.
+Choose a compatible pair in \(A\) avoiding the coordinates of \(b,c\)
+and agreeing under both \(f_b\) and \(f_c\). Completing this pair
+with \(b\) and with \(c\) gives two boxes, each monochromatic in
+the color of its third vertex. All sides of the boxes have sizes
+tending to infinity. The sides are identical outside \(J\), and
+disjoint at each coordinate of \(J\), by minimality.
+
+If \(|J|>1\), fix \(j\in J\). In the first box take a long compatible
+list \(b_1,\ldots,b_s\) of color \(i\). For each \(p\), change just
+the \(j\)-entry of \(b_p\) to an entry from the second box, choosing
+distinct entries for different \(p\), and call the new tuple \(a_p\).
+It is at distance one from \(b_p\) and at distance \(|J|-1\) from
+some vertex of the second box. Minimality forces \(a_p\in A\).
+
+Color each pair \(p<q\) by
+\((f_{b_q}(a_p),h_{a_p}(b_q))\). By Ramsey's theorem there are
+three indices, relabeled \(1,2,3\) in order, with all pair colors
+equal. The triples
+\[
+                  a_1 a_2 b_3,\qquad a_1 b_2 b_3
+\]
+are compatible. Their completions have colors \(i\) and \(\sig(i)\)
+respectively, and their projections agree outside coordinate \(j\).
+Choosing identical completions there violates the minimality of \(|J|\).
+\end{proof}
+
+Choose \(d\) with
+\[
+         g<d<\min\{g+\eps,1/r\}.
+\]
+The choice of \(d\) gives
+\begin{equation}\label{eq:slacks}
+       (r+1)d>1,\qquad  1-\frac{1-d}{rd}>x .
+\end{equation}
+For the second, equality holds at \(d=g\). Choose a large integer
+\(m\), depending only on the fixed parameters \(F,r,M,d,\eps\).
+In the coordinate supplied by Lemma~\ref{lem:distance}, retain
+an induced \(m\)-vertex graph \(H\) containing the two prescribed
+entries, with minimum codegree at least \(dm\). The same sampling
+argument as before works with two prescribed entries, which cost
+only a bounded number in each estimate. Relabel this coordinate
+as the first one. Passing to a subsequence, we may fix \(H\) on
+the row set \(V=[m]\). The product of the other coordinates will be
+called the transverse product. Products of one factor are excluded
+by the ordinary codegree bound following Lemma~\ref{lem:lower}.
+
+Each transverse tuple gives a column \(p:V\to\{\A\}\cup I\) recording
+the colors on the corresponding rows. There are only \((r+1)^m\)
+possible columns.
+For a type, measure the cost of eliminating it by the least \(k\)
+such that deleting at most \(k\) entries in \emph{each} transverse
+factor removes all its occurrences. Pass to a further subsequence
+so that this cost either stays bounded or tends to infinity, for
+each type. Let \(\D\) be the types in the second case. Delete all other
+types, losing boundedly many entries from each factor. The costs for
+the types in \(\D\) still tend to infinity. Consequently any fixed
+list of these types, with repetitions allowed, can be realized on
+compatible transverse tuples, even outside any prescribed bounded
+list of coordinate entries. Indeed each successive choice rules out
+only one further entry per coordinate. This use of deletion cost
+keeps the argument uniform in the number of factors.
+
+For \(p\in\D\), put
+\[
+       A(p)=p^{-1}(\A),\qquad B_i(p)=p^{-1}(i),\qquad
+       \spt(p)=\{i\in I:B_i(p)\ne\varnothing\}.
+\]
+
+\begin{lemma}\label{lem:A}
+For any fixed \(L\), if \(m\) is sufficiently large the following holds.
+For every \(U\subseteq V\) with \(|U|\ge rd m\) there is a column
+\(t\in\D\) with \(|A(t)\cap U|\ge L\).
+\end{lemma}
+\begin{proof}
+Align a copy of \(F\) in the surviving transverse factors. If every
+column \(q\) on this copy had \(|A(q)\cap U|<L\), we
+could discard at most \(L|V(F)|\) rows from \(U\) to make all these
+columns take values in \(I\) on the remaining \(U'\). The normalized
+minimum codegree in \(H[U']\) is at least
+\[
+     1-\frac{(1-d)m}{|U'|}
+       \ \ge\ 1-\frac{1-d}{rd}-o(1)>x .
+\]
+Here the error tends to zero with \(m\), by \eqref{eq:slacks}.
+An active copy of \(F\) aligned with the transverse copy now gives
+\(F\) inside \(B\), a contradiction.
+\end{proof}
+
+The two tuples in Lemma~\ref{lem:distance} have a common transverse
+tuple \(w\), possibly removed by the deletions. Write their rows as
+\(u,v\). Take \(t\) from Lemma~\ref{lem:A} with \(U=V\) and
+\(|A(t)|>M^2+2\). Choose many compatible occurrences of \(t\)
+avoiding \(w\). At each occurrence, record for all rows in \(A(t)\)
+the two labels under the maps \(f_{(u,w)}\) and \(f_{(v,w)}\).
+Two occurrences have identical records. Choose distinct rows of
+\(A(t)\) other than \(u,v\) with the same label pair in this common
+record. In the transverse factors, complete the two occurrences
+with \(w\), taking the completion outside the deletions. Its column
+has both colors by the first completion rule and the positive
+codegree of \(H\). Thus some member of \(\D\) has at least two
+colors from \(I\).
+
+\subsection{The common row model}
+
+We now record the constraints in a form involving only \(H\) and
+\(\D\). Choose a long sequence of blocks. Each block has one occurrence
+of each \(p\in\D\), and all occurrences in all blocks are compatible.
+Write \(y_{j,p}\) for the transverse tuple of type \(p\) in block \(j\).
+For each pair \(j<k\) of blocks record the values
+\[
+ \left(f_{(b,y_{k,q})}((a,y_{j,p})),
+       h_{(a,y_{j,p})}((b,y_{k,q}))\right)
+\]
+for all \(p,q\in\D\) and \(a,b\in V\) with \(p(a)=\A,\ q(b)\in I\).
+There are finitely many records for fixed \(m,M,r\). By Ramsey's
+theorem take three blocks, in order, whose pair records are identical.
+Write \(f_{p,q}(a,b),h_{p,q}(a,b)\) for the resulting two entries.
+For each ordered triple \(p,q,s\) of types, complete its occurrences
+in blocks one, two and three in the transverse product. Choose one
+such completion and denote its column in \(\D\) by \([p,q,s]\).
+This choice is fixed for all subsequent row assignments.
+
+For distinct active rows \(a,b,c\) abbreviate \(N_H(\{a,b,c\})\)
+to \(N(a,b,c)\). Every \(z\in N(a,b,c)\) gives an actual edge on
+these four columns. In particular we have the following rules.
+\begin{align}
+ a,a'\in A(t),\ b\in B_i(p),\quad
+ f_{t,p}(a,b)=f_{t,p}(a',b)
+ &\ \Longrightarrow\
+ N(a,a',b)\subseteq B_i([t,t,p]), \label{eq:preserve}\\
+ a\in A(t),\ b,b'\in B_i(p),\quad
+ h_{t,p}(a,b)=h_{t,p}(a,b')
+ &\ \Longrightarrow\
+ N(a,b,b')\subseteq B_{\sig(i)}([t,p,p]).\label{eq:advance}
+\end{align}
+Even without the equality of labels in \eqref{eq:preserve}, we have
+\begin{equation}\label{eq:weak}
+             N(a,a',b)\subseteq B_i([t,t,p])\cup A([t,t,p]).
+\end{equation}
+These statements always require the three input rows to be distinct.
+The order of the blocks lets the same first and last columns be used
+in both tests.
+
+
+\section{Distinguishing rows}
+
+We work henceforth in the finite row model. All constants implicit
+in \(O(1)\) depend only on the fixed parameters, and all conclusions
+hold for sufficiently large \(m\).
+
+We specify a convenient convention for the finite choices of rows.
+Write \(P=M^{10(r+1)^3}\), increasing \(M\) to at least two if
+necessary. Choose a constant \(L\) larger than
+\[
+        4r\big(P^{P+2}+R(3;P)+10\big),
+\]
+where \(R(3;P)\) is the Ramsey number of a triangle in \(P\) colors.
+The role of \(L\) is to permit the following simultaneous choices.
+\begin{itemize}
+\item Given at most \(10(r+1)^3\) tests at prescribed second rows,
+two different first rows in a set of size \(L\) can be chosen with
+identical lists of \(f\)-values, avoiding the prescribed rows.
+\item Given lists of \(f\)- and \(h\)-tests on a pair \((a,b)\), at
+most \(10(r+1)^3\) tests in total, there are two rows \(a,a'\)
+in one set and two \(b,b'\) in a disjoint set so that all four
+pairs have the same list. It suffices that both sets have size
+at least \(L/r\). Indeed, take \(P+1\) first rows, then two second
+rows with identical vectors of lists, and use the pigeonhole principle
+on the first rows.
+\item Within one set of size \(L\), color each pair in increasing
+order by such a list. There are three rows on which the lists agree
+for all three pairs.
+\end{itemize}
+All maps used in a test will be defined on the indicated pairs.
+Lemma~\ref{lem:A} is available with any fixed multiple of \(L\).
+Constants such as these are chosen before taking the bounded sample.
+
+Two rows are \emph{distinguished} by a column if it assigns them
+different colors in \(I\). A list is \emph{separated} if every
+pair is distinguished by some column in \(\D\). The witnessing
+column may depend on the pair. More generally, sets in a list are
+separated if for each pair of sets a column is constant on each
+of the two sets with distinct values in \(I\).
+
+\begin{lemma}\label{lem:clique}
+A separated list of rows has length at most \(r\).
+\end{lemma}
+\begin{proof}
+Suppose \(r+1\) rows \(b_j\) are separated, and choose one witness
+\(p_{jk}\) per pair. Take \(t\) with at least \(L\) rows colored
+\(\A\). Choose \(a,a'\in A(t)\) simultaneously agreeing in
+\eqref{eq:preserve} for both rows of every pair in its witnessing
+column. Then \(N(a,a',b_j)\) are pairwise disjoint, since
+\([t,t,p_{jk}]\) distinguishes the two corresponding sets. Their
+sizes sum to at least \((r+1)dm>m\).
+\end{proof}
+
+Put \(K=\max_{p\in\D}|\spt(p)|\), so \(2\le K\le r\).
+Call \(p\) \emph{full} if \(K\) colors of \(I\) occur at least
+\(dm\) times each. If \(|A(t)|\ge L\) then \([t,t,p]\) contains
+each color of \(\spt(p)\) at least \(dm\) times, by
+\eqref{eq:preserve} applied to a single row of that color. Thus
+full columns exist. For a full column \(p\), both
+\[
+             p'=[t,t,p],\qquad p''=[t,p,p]
+\]
+are full, with supports \(\spt(p)\) and \(\sig(\spt(p))\),
+respectively, by \eqref{eq:preserve} and \eqref{eq:advance}.
+
+\begin{lemma}\label{lem:one}
+For a full column \(p\) and a column \(t\) with \(|A(t)|\ge L\),
+the set \(A(t)\) meets at most one of the \(B_i(p)\).
+Moreover, when \(K<r\) every full column \(p\) satisfies
+\(|A(p)|\le M+1\).
+\end{lemma}
+\begin{proof}
+First suppose \(K<r\). If \(|A(p)|\ge M+2\), then \([p,p,p]\)
+has every color in \(\spt(p)\cup\sig(\spt(p))\) by the two
+coincidence rules. This is a strictly larger support since \(\sig\)
+is a cycle. Thus the asserted bound holds. In either case the
+column \(p'=[t,t,p]\) has \(|A(p')|<dm\), using
+\(1-rd<d\) when \(K=r\). If \(u,v\in A(t)\) receive different
+colors in \(I\) under \(p\), choose a third row of \(A(t)\).
+Applying \eqref{eq:weak} to this triple with \(u\) and with \(v\)
+in the last position puts its entire neighborhood in \(A(p')\),
+a contradiction.
+\end{proof}
+
+The rest of the proof compares the two columns \(p',p''\).
+In the case \(K=r\), a single full column suffices to classify
+the rows. If \(K<r\), we use several full columns at once.
+The same counting principle will finish both cases. If two lists
+of length \(e\), with \(0<e<r\), have color counts \(n_i\) and
+\(n_{i-1}\) for \(i\in I\), then
+\begin{equation}\label{eq:max}
+              \sum_{i\in I}\max\{n_i,n_{i-1}\}>e .
+\end{equation}
+Indeed equality would force all the counts to be equal.
+
+\section{A column containing all colors}
+
+Suppose \(K=r\). Fix a full \(p\) and set \(S_i=B_i(p)\).
+Then \(|V\setminus\bigcup_i S_i|<dm\). No column \(q\in\D\)
+can distinguish two rows \(u,v\in S_i\). Otherwise use a column
+\(t\) with \(|A(t)|\ge L\) and choose \(a,a'\) so that
+\eqref{eq:preserve} applies simultaneously to \(u,v\) in both
+\(p,q\). The two neighborhoods are disjoint by the test in \(q\).
+They lie in \(B_i([t,t,p])\), whose size is at most
+\((1-(r-1)d)m<2dm\). This is impossible.
+
+Consequently each \(q\in\D\) has at most one color in \(I\) on
+each \(S_i\), with the color \(\A\) also allowed. For a full \(q\)
+each of its \(r\) colors from \(I\) must meet some \(S_i\) and
+hence meets exactly one.
+
+By Lemma~\ref{lem:A} applied to \(\bigcup S_i\) and
+Lemma~\ref{lem:one}, some \(t\in\D\) has \(|A(t)\cap S_{i_0}|\ge L\)
+for a single class \(S_{i_0}\), and has no \(\A\)-rows in
+the other \(S_i\). On each \(S_j\) with \(j\ne i_0\) it has one
+constant color \(c_j\in I\). Put
+\[
+        p'=[t,t,p],\qquad p''=[t,p,p],\qquad z=[t,t,t].
+\]
+There are permutations \(\rho,\lambda\) of \(I\) defined by
+\[
+   B_j(p')\cap S_{\rho(j)}\ne\varnothing,\qquad
+   B_{\sig(j)}(p'')\cap S_{\lambda(j)}\ne\varnothing .
+\]
+We claim that \(\rho(i_0)=\lambda(i_0)\). Choose three rows in
+\(A(t)\cap S_{i_0}\) on whose ordered pairs the lists
+\((f_{t,p},h_{t,p})\) agree. Their neighborhood lies in
+\(B_{i_0}(p')\cap B_{\sig(i_0)}(p'')\) by
+\eqref{eq:preserve} and \eqref{eq:advance}. It meets some \(S_i\)
+since its size is at least \(dm\). This proves the claim.
+
+For \(j\ne i_0\), choose two rows \(a,a'\in A(t)\cap S_{i_0}\)
+and two \(b,b'\in S_j\) with identical lists on the four
+crossing pairs for the tests \(f_{t,p},h_{t,p},f_{t,t},h_{t,t}\).
+Then
+\begin{align*}
+       N(a,a',b)&\subseteq B_j(p')\cap B_{c_j}(z),\\
+       N(a,b,b')&\subseteq B_{\sig(j)}(p'')\cap B_{\sig(c_j)}(z).
+\end{align*}
+The first neighborhood meets \(S_{\rho(j)}\), the second
+\(S_{\lambda(j)}\). On the \(r-1\) classes other than
+\(S_{\rho(i_0)}=S_{\lambda(i_0)}\), the column \(z\) must therefore exhibit the color
+lists \((c_j)_{j\ne i_0}\) and \((\sig(c_j))_{j\ne i_0}\), each
+with one entry per class. A class admits at most one such color.
+This contradicts \eqref{eq:max} with \(e=r-1\).
+
+
+\section{Several columns with smaller supports}
+
+Suppose \(2\le K<r\). The bound on the number of \(\A\)-rows in a
+full column from Lemma~\ref{lem:one} will let us use a common
+partition of almost all the rows.
+
+\subsection{The partition defined by full columns}
+
+Let \(s\) be the maximum length of a list of rows separated using
+only full columns. Thus \(2\le K\le s\le r\). Choose a largest
+list \(b_1,\ldots,b_s\) and a full witness \(q_{ij}\) for each pair.
+As in the proof of Lemma~\ref{lem:clique}, take \(a,a'\) in the
+\(\A\)-set of a column \(t_0\) so that the sets \(N(a,a',b_i)\)
+are separated by the full columns \([t_0,t_0,q_{ij}]\). Write
+\(p_1,\ldots,p_\ell\) for this list of witnesses, with
+\(\ell=\binom{s}{2}\).
+
+Discard the at most \(\ell(M+1)\) rows where one of the \(p_h\)
+has color \(\A\), and partition the remaining rows by their vectors
+of colors under the \(p_h\). There are at most \(s\) classes by
+maximality. Each of the \(s\) neighborhoods still has at least
+\(dm-O(1)\) rows and no two can use the same class. Thus there are
+exactly \(s\) classes, say \(U_1,\ldots,U_s\), each of size at
+least \(dm-O(1)\). Denote the corresponding distinct vectors by
+\(v_j\in I^\ell\), \(1\le j\le s\). Any full column takes at most
+one color from \(I\) on each \(U_j\), since a split would give
+\(s+1\) rows separated by full columns. It takes that color at all
+but at most \(M+1\) rows of \(U_j\).
+
+Choose a column \(t\) with \(|A(t)|\ge 2L+\ell(M+1)\) by
+Lemma~\ref{lem:A}. By Lemma~\ref{lem:one} all its \(\A\)-rows
+outside the discarded set lie in one class, say \(U_p\).
+Write \(D=A(t)\cap U_p\), so \(|D|\ge2L\).
+Set
+\[
+        p'_h=[t,t,p_h],\qquad p''_h=[t,p_h,p_h]\qquad(1\le h\le\ell).
+\]
+For each of these full columns there is one color from \(I\) per
+class up to \(O(1)\) exceptional rows. These exceptional rows, and
+the originally discarded rows, will be omitted when reading the
+new vectors. Only \(O(1)\) rows are lost in total.
+
+\begin{lemma}\label{lem:perms}
+There are permutations \(\rho,\lambda\) of \([s]\) such that the
+vector of the \(p'_h\) on \(U_{\rho(j)}\) is \(v_j\) and the
+vector of the \(p''_h\) on \(U_{\lambda(j)}\) is \(\sig(v_j)\),
+with the shift applied in every coordinate. Moreover
+\(\rho(p)=\lambda(p)\).
+\end{lemma}
+\begin{proof}
+For \(b\in U_j\), choose \(a,a'\in D\setminus\{b\}\)
+simultaneously agreeing under all \(f_{t,p_h}(\cdot,b)\).
+Then \(N(a,a',b)\) has vector \(v_j\) in the primed columns.
+Since this set has at least \(dm\) rows, the vector occurs on a
+class. Distinct \(j\) give distinct vectors, so each occurs on just
+one class. For the double primes fix \(a\in D\), choose \(b,b'\)
+in \(U_j\setminus\{a\}\) simultaneously agreeing under every
+\(h_{t,p_h}(a,\cdot)\), and apply \eqref{eq:advance} to
+\(N(a,b,b')\). This gives the second permutation. Finally choose
+three rows in \(D\) with the same list of all \(2\ell\) labels on
+their ordered pairs. Their common neighborhood, using the first
+two rows in \eqref{eq:preserve} and the last two in
+\eqref{eq:advance}, realizes both prescribed vectors for \(j=p\).
+\end{proof}
+
+The two permutations are defined by the columns, so they apply to
+every choice of rows satisfying the corresponding coincidences.
+In particular, after omission of the same \(O(1)\) exceptional
+rows, each neighborhood used for the first test on \(U_j\)
+lies in \(U_{\rho(j)}\), and each used for the second lies in
+\(U_{\lambda(j)}\).
+
+\subsection{Transporting separated sets}
+
+For \(k\in[s]\), let \(e_k\) be the largest length of a separated
+list of sets of size at least \(L\), each set lying in one of the
+\(U_j\) with \(j\ne k\). For these lists \emph{all} columns of
+\(\D\) may serve as witnesses. Several sets may lie in the same
+class. We have
+\begin{equation}\label{eq:size}
+                         1\le s-1\le e_k\le r-1 .
+\end{equation}
+The other classes themselves give the lower bound. For the upper
+bound choose one row from each set and add a row from \(U_k\).
+The latter is distinguished from every chosen row by one of the
+\(p_h\), so Lemma~\ref{lem:clique} applies.
+
+First we show that \(e_{\rho(k)}=e_k\). Start with a list of length
+\(e_k\), choose one representative \(b_i\) of each set, and write
+\(j_i\ne k\) for its class index. Also choose one witnessing column
+\(q_{ii'}\) for each pair of sets. We may choose a common
+\(a,a'\in D\), outside the representatives, for which
+\eqref{eq:preserve} applies to every \(b_i\) in every \(p_h\) needed
+to read its vector, and to both representatives in each \(q_{ii'}\).
+Then the neighborhoods \(N(a,a',b_i)\), with the exceptional rows
+omitted, form a separated list in the classes \(U_{\rho(j_i)}\).
+They have size at least \(dm-O(1)\ge L\), and the witnesses are
+\([t,t,q_{ii'}]\). This proves \(e_{\rho(k)}\ge e_k\) and hence
+equality by following the permutation.
+
+We now take \(k=p\), put \(e=e_p\), and fix a maximizing list
+\(X_1,\ldots,X_e\), with \(X_i\subseteq U_{j_i}\) and \(j_i\ne p\).
+Keep a single color \(c_i\in I\) of \(t\) on at least \(L/r\)
+rows of \(X_i\). This is possible since \(A(t)\) misses
+\(U_{j_i}\). Write \(q_{ii'}\) for the separating columns and put
+\(z=[t,t,t]\).
+
+For each \(i\), use the two-set choice of rows between \(D\) and
+the retained part of \(X_i\). Choose \(a_i,a'_i\) in the first
+set and \(b_i,b'_i\) in the second so that the lists of both labels
+are equal on all four crossing pairs. In each test the first column
+is \(t\) and the second is any of the \(p_h\),
+any \(q_{ii'}\) witnessing a pair involving \(i\), or \(t\) itself.
+The resulting sets, with exceptional rows omitted, are
+\[
+          Y_i=N(a_i,a'_i,b_i),\qquad
+          Z_i=N(a_i,b_i,b'_i).
+\]
+Each has at least \(L\) rows. The two rules give
+\[
+\begin{array}{c|c|c|c}
+  & \text{containing class} & \text{color under }z
+    & \text{witness for indices }i,i'\\ \hline
+ Y_i & U_{\rho(j_i)} & c_i & [t,t,q_{ii'}]\\
+ Z_i & U_{\lambda(j_i)} & \sig(c_i) & [t,q_{ii'},q_{ii'}]
+\end{array}
+\]
+Indeed the \(p_h\) give the containing classes by
+Lemma~\ref{lem:perms}. Each witness in the last column keeps or
+shifts the two distinct original colors, so each list is separated.
+
+Both lists avoid \(U_{\rho(p)}=U_{\lambda(p)}\). For each color of
+\(z\), take all sets of that color from whichever list has more of
+them, breaking ties arbitrarily. Two selected sets of like color
+are distinguished by a witness in the table, and sets of different
+colors are distinguished by \(z\). By \eqref{eq:size} and
+\eqref{eq:max}, this gives a separated list of length greater than
+\(e=e_{\rho(p)}\) outside \(U_{\rho(p)}\), a contradiction.
+This finishes the proof of Proposition~\ref{prop:exclude}.
+
+
+\section*{Acknowledgment}
+
+I asked for a substantial open problem in which a method developed
+for one question could be used to resolve another, and for the
+strongest general statement the argument would support. Here the
+choice to pursue a full range of parameters led from two colors to
+a cyclic shift of arbitrary order. Astra, an AI assistant from OpenAI,
+identified the question and the recent work on degree spectra,
+developed the construction and the proof, checked the sources and
+finite calculations, and drafted the manuscript.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Erdos}
+P. Erdős, On extremal problems of graphs and generalized graphs,
+\emph{Israel J. Math.} \textbf{2} (1964), 183--190.
+
+\bibitem{GPRS}
+J. Gao, O. Pikhurko, M. Rong and S. Sun,
+Rational codegree Turán density of hypergraphs, preprint (2026).
+\href{https://arxiv.org/abs/2601.00758}{arXiv:2601.00758}.
+
+\bibitem{LL}
+H. Li and X. Liu, From forbidden families to single forbidden
+hypergraphs, manuscript (2026).
+\href{https://github.com/xliu2022/singleton-transfer-lean/blob/c425fe4dbb47504170dacc565177cc22900f43bb/docs/forbidden_families-original.pdf}{GitHub, revision c425fe4}.
+
+\bibitem{MZ}
+D. Mubayi and Y. Zhao, Co-degree density of hypergraphs,
+\emph{J. Combin. Theory Ser. A} \textbf{114} (2007), 1118--1132.
+\href{https://doi.org/10.1016/j.jcta.2006.11.006}{doi:10.1016/j.jcta.2006.11.006}.
+
+\bibitem{XY}
+Y. Xiao and H. Yang, Denseness of single degree Turán spectra,
+preprint (2026).
+\href{https://arxiv.org/abs/2612.20082v1}{arXiv:2612.20082v1}.
+\end{thebibliography}
+\end{document}
+
