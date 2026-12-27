@@ -1,44 +1,37 @@
-# Single codegree Turán densities of 4-graphs
+# Single codegree Turán densities of 4-graphs, version 2.0
 
-Version 1.0, 27 December 2026
-
-## Scope
-
-Theorem 1.1 identifies the closure of the codegree densities of single forbidden 4-graphs with the entire unit interval. Theorem 1.2 gives the transfer on the closure. The case r = 1 of this transfer was already proved by Xiao and Yang. The proof here includes it to make the argument self-contained apart from standard results. Exact realization of all rational numbers by single forbidden graphs and the case of 3-graphs are separate questions.
+Checked 27 December 2026, Beijing time.
 
 ## Reproduction
 
-Use XeLaTeX with Times New Roman and TeX Gyre Termes Math, and Python 3.10 or later with the standard library. Run in the folder containing the source files.
+Use XeLaTeX with Times New Roman and TeX Gyre Termes Math. The Python checks use only the standard library. Run from the directory containing these files, with assertions enabled.
 
-```
+```sh
 xelatex -interaction=nonstopmode -halt-on-error paper.tex
 xelatex -interaction=nonstopmode -halt-on-error paper.tex
 python check.py
 ```
 
-The build yielded 13 pages with embedded fonts, resolved references, no overfull boxes and no missing glyphs. The output of the Python run is in [checks.txt](checks.txt). No generated data is needed to prove the theorems.
+The clean build with TeX Live 2024 took only `paper.tex` as manuscript input. The 30-page PDF embeds the text and math fonts. The log had no undefined references, missing glyphs or box warnings. The extracted text matched the working build. Python 3.12.14 gave the output in `checks.txt`. The last step runs `check_appendix.py` in the same directory.
 
-* For one through five colors and three labels in each direction, the script checks every possible assignment on a crossing four-set, including every choice of the three-set to be completed. It verifies the weak rule and both forced colors.
-* The script builds the dot-product examples of Section 2 directly from vector coordinates. It counts every edge and its four triples. For (q,r) = (3,2), (5,2), (5,3), (7,2), the orders are 24, 72, 96, 144 and the minimum codegrees are 2, 12, 12, 30.
-* It checks the strict count inequality (5) for all 125,466 multiplicity vectors of positive total less than r with 2 ≤ r ≤ 10.
-* Exact rational arithmetic checks the inverse iteration for 1,522 distinct positive targets up to 1/2 with denominator at most 100, and the first 100 intervals above the starting interval, counting the starting interval as the first.
+## Proof and checks
 
-The product exclusion and limit arguments are proved in the paper. These finite checks have no claim to formal proof of those steps. There is no Lean verification in this release.
+The proof in Sections 1–5 works for arbitrary parameters without computer enumeration. The scripts test the following finite instances independently of the TeX source. No formal verification in a proof assistant is claimed.
 
-## Points checked in the proof
+- All 12,231 reduced positive targets below 1 with denominator at most 200 descend and reconstruct exactly. The maximum number of inverse steps for the map in Proposition 2.2 is 199. The audit includes both list lengths and multiplicities. In the two-color case it scales the numerator and denominator of the auxiliary fraction together.
+- The seven labels give 210 distinct triples out of 343. The check reconstructs allowed outputs from unordered edge patterns for the first construction. It examines 3,750 marked root profiles at P/Q = 1/4 for 3 to 12 colors, then 74,550 profiles with 3, 4, 5, 7 or 11 colors and all 0 ≤ P < Q ≤ 8.
+- The matching test uses both orders of each pair of arrows. For three colors it checks the equal-mark output set of 002 against 011 and the additional constraint from 011 and 222 used to eliminate the exchange of 0 and 1. The general proof is Lemma 4.2.
+- For two colors, 3 ≤ Q ≤ 9 and 0 ≤ P ≤ Q − 3, there are 18,088 roots in B and 16,232 permitted simultaneous transitions on edges of one color, after sorting the old indices. All four positions are tested separately. The checks include the mass from the random label, the strict loss of index on changing color and 3,304 tests of the two possible minimum indices, including absent colors.
+- All 90,036 choices of a nonempty support and an interval length on cycles of orders 1 through 12 satisfy the predecessor bound.
+- The appendix retains the earlier checks of local label rules, four finite-plane examples, 125,466 vectors in the cyclic comparison and a numerical test of the closure iteration.
 
-1. The alphabet size is held fixed while the factor orders tend to infinity. A bound on the number of factors would leave a gap in the conversion to a single forbidden graph.
-2. After sampling the distinguished factor, a column type is retained according to the cost of eliminating it by simultaneous coordinate deletions. This permits compatible choices even when the number of coordinates is unbounded.
-3. The Ramsey selections use fixed completion columns for all row assignments. The class containing the large set of special rows has the same image under both permutations.
-4. In Section 6 full columns define the coarse partition, whereas arbitrary surviving columns can separate the sets in a maximizing list. Transport under the first permutation preserves the extremal length. The two lists used in the final count avoid the same class.
+In the proof of Proposition 2.2 the order of the base depends on the single input F. The neighborhood copies are added with a fixed order bound before the excess in codegree is chosen. For Theorem 1.3 the base and all extra levels of the witnesses likewise have orders bounded independently of that excess. This distinction permits a single finite product at the target value. The proof of Appendix A allows the product to depend on the error.
 
-## Literature comparison
+## Sources and scope
 
-Sources checked on 27 December 2026, Beijing time.
+- [Gao, Pikhurko, Rong and Sun](https://arxiv.org/abs/2601.00758) give the finite-family result in Theorem 1.1 and ask for one forbidden hypergraph in Conjecture 1.2. The numbering here is that of the preprint. See also the [journal article](https://doi.org/10.1112/blms.70577).
+- [Mubayi and Zhao](https://doi.org/10.1016/j.jcta.2006.11.006) ask about denseness in Section 5. [Xiao and Yang](https://arxiv.org/abs/2612.20082v1) give a product criterion, denseness in uniformities at least five, and intervals in uniformity four. See Lemma 2.1, Theorem 1.1 and Proposition A.1.
+- [Ai, Ding, Liu and Yang](https://arxiv.org/abs/2607.06518) give the exact map used in Proposition 2.2 in their Theorem 1.1. [Li and Liu](https://github.com/xliu2022/singleton-transfer-lean/blob/c425fe4dbb47504170dacc565177cc22900f43bb/docs/forbidden_families-original.tex) give a transfer for finite input families with a threshold depending on the input in Theorem 1.2.
+- [Version 1.0](https://github.com/GhoulRabbit/single-codegree-densities-four/tree/v1.0) proves the closure result. The [companion paper](https://github.com/GhoulRabbit/rational-single-codegree-turan/tree/v1.0) treats exact rational values in uniformities at least five. The witness and product arguments used here are included in Sections 2–3.
 
-* [Mubayi and Zhao, Section 5, p. 1131](https://math.gsu.edu/yzhao6/codegree.pdf) ask the single-forbidden question after treating finite families.
-* [Gao, Pikhurko, Rong and Sun, Theorem 1.1 and Conjecture 1.2](https://arxiv.org/abs/2601.00758) distinguish finite-family realization from exact realization by one forbidden hypergraph.
-* [Xiao and Yang, Theorem 1.1, Lemma 2.1, Theorem 2.3 and Proposition A.1](https://arxiv.org/abs/2612.20082v1) prove the single-forbidden codegree result in uniformities at least five, provide the product argument and the first transfer, and exhibit partial intervals in uniformity four.
-* [Li and Liu, Theorem 1.2, revision c425fe4](https://github.com/xliu2022/singleton-transfer-lean/blob/c425fe4dbb47504170dacc565177cc22900f43bb/docs/forbidden_families-original.tex) prove an exact rational transformation for a selector parameter above a threshold depending on the input family and uniformity. The transformation is the corresponding iterate of the r = 1 map.
-
-The comparison included arXiv, journal pages, GitHub repository names, descriptions, READMEs and issues, and publicly indexed AI-assisted projects. Queries used the original authors, the preprint identifier 2612.20082, and combinations of single forbidden, codegree, co-degree, Turán, hypergraphs, spectrum, spectra and denseness. No earlier proof of the full single-forbidden four-uniform statement was identified in those searches.
+The search covered arXiv, journal records, web indexing, GitHub repository names, descriptions, READMEs and selected issues. Search terms included combinations of “codegree”, “rational”, “single”, “4-graphs”, “4-uniform”, “density” and “2601.00758”. No earlier exact realization of every rational value by a single forbidden 4-graph was located in the material checked.

@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Single codegree Turán densities of 4-graphs · Zirun Nie</title>
-<meta name="description" content="We settle the four-uniform case of the denseness question of Mubayi and Zhao. The codegree Turán densities of single forbidden 4-graphs are dense in the unit interval.">
+<meta name="description" content="We prove Conjecture 1.2 of Gao, Pikhurko, Rong and Sun in uniformity four. Every rational number in [0,1) is the codegree Turán density of a single finite 4-graph.">
 <meta name="citation_title" content="Single codegree Turán densities of 4-graphs">
 <meta name="citation_author" content="Nie, Zirun">
 <meta name="citation_publication_date" content="2026/12/27">
@@ -37,18 +37,18 @@ pre{background:#eff3f1;padding:1rem;white-space:pre-wrap;overflow-wrap:anywhere;
 h1,h2,p,li{overflow-wrap:anywhere}ul{padding-left:1.2em}li{margin:.12em 0}.cite{padding:1.2em;background:#f1f5f3}a{overflow-wrap:anywhere}</style>
 </head>
 <body><main>
-<header><p class="series"><a href="https://ghoulrabbit.github.io/">Research preprints</a> · Version 1.0</p>
+<header><p class="series"><a href="https://ghoulrabbit.github.io/">Research preprints</a> · Version 2.0</p>
 <h1>Single codegree Turán densities of 4-graphs</h1>
 <p>Zirun Nie · Qiuzhen College, Tsinghua University · 27 December 2026</p></header>
-<nav><a href="paper.pdf">Read the PDF</a><a href="paper.tex">Source</a><a href="https://github.com/GhoulRabbit/single-codegree-densities-four/tree/v1.0">Version 1.0</a><a href="https://github.com/GhoulRabbit/single-codegree-densities-four">Repository</a></nav>
-<p>We settle the four-uniform case of the denseness question of Mubayi and Zhao. The codegree Turán densities of single forbidden 4-graphs are dense in the unit interval.</p>
+<nav><a href="paper.pdf">Read the PDF</a><a href="paper.tex">Source</a><a href="https://github.com/GhoulRabbit/single-codegree-densities-four/tree/v2.0">Version 2.0</a><a href="https://github.com/GhoulRabbit/single-codegree-densities-four">Repository</a><a href="https://github.com/GhoulRabbit/single-codegree-densities-four/tree/v1.0">First edition</a></nav>
+<p>We prove Conjecture 1.2 of Gao, Pikhurko, Rong and Sun in uniformity four. Every rational number in [0,1) is the codegree Turán density of a single finite 4-graph.</p>
 <h2>Original problem</h2>
-<p><a href="https://math.gsu.edu/yzhao6/codegree.pdf#page=14">Mubayi and Zhao, Section 5</a></p>
-<p>Are the codegree Turán densities of single forbidden 4-uniform hypergraphs dense in the unit interval?</p><p>If x is in the closure of the single forbidden codegree spectrum in uniformity four and 0 ≤ x ≤ 1/r for an integer r ≥ 1, then so is 1/(r+1−rx). Iteration for r ≥ 2 gives all of [0,1/2] in the closure. We also give a direct proof for r = 1, the map of Xiao and Yang that fills the upper half. The key step controls categorical products of arbitrary finite length using two rules for completing triples.</p>
-<section lang="zh"><h2>单个四元禁图的共度图兰密度</h2><p>每条边有四个顶点。只禁掉一个有限超图时，共度图兰密度可以任意逼近 0 到 1 之间的每个数。核心是证明对任意正整数 r，若 0≤x≤1/r 属于密度集合的闭包，则 1/(r+1−rx) 也属于该闭包。两条补边规则在任意多因子的直积中仍给出所需上界。</p></section>
+<p><a href="https://arxiv.org/pdf/2601.00758#page=2">Gao, Pikhurko, Rong and Sun, Conjecture 1.2</a> · <a href="https://math.gsu.edu/yzhao6/codegree.pdf#page=14">Mubayi and Zhao, Section 5</a></p>
+<p>Can every rational in [0,1) be realized as the codegree Turán density of a single forbidden 4-uniform hypergraph?</p><p>This strengthens the denseness conclusion of the first edition, which answered the question of Mubayi and Zhao. We realize the exact threshold using finite products and cyclically marked colors. In the two-color case we show that the three lowest marks on a one-color edge eventually stabilize, even if other rows keep changing. The companion paper treats every uniformity at least five.</p>
+<section lang="zh"><h2>单个四元禁图的共度图兰密度</h2><p>第 1 版回答了 Mubayi 和 Zhao 的四元共度图兰密度稠密性问题。第 2 版证明 Gao、Pikhurko、Rong 和 Sun 猜想 1.2 的四元情形。对每个 0 到 1 之间的有理数（含 0），都有一个有限四元超图，只禁掉它，极限最小共度恰为指定比例。二色情形在任意有限直积中追踪循环标记，让同色边的三个最低标记固定下来。五元及以上的精确实现见配套论文。</p></section>
 <h2>Citation</h2>
-<p class="cite">Zirun Nie. Single codegree Turán densities of 4-graphs. Preprint, version 1.0, 27 December 2026. https://github.com/GhoulRabbit/single-codegree-densities-four/tree/v1.0</p>
+<p><a href="https://ghoulrabbit.github.io/rational-single-codegree-turan/">Companion paper for k ≥ 5</a></p><p class="cite">Zirun Nie. Single codegree Turán densities of 4-graphs. Preprint, version 2.0, 27 December 2026. https://github.com/GhoulRabbit/single-codegree-densities-four/tree/v2.0</p>
 <p><a href="CITATION.cff">Citation file</a> · <a href="SHA256SUMS">File checksums</a></p>
-<h2>Finite checks</h2><ul><li><a href="check.py">check.py</a></li><li><a href="checks.txt">checks.txt</a></li></ul>
-<footer><a href="https://github.com/GhoulRabbit/single-codegree-densities-four/blob/v1.0/README.md">Notes and verification</a> · <a href="https://ghoulrabbit.github.io/zh/">论文总目</a></footer>
+<h2>Verification</h2><ul><li><a href="check.py">check.py</a></li><li><a href="check_appendix.py">check_appendix.py</a></li><li><a href="checks.txt">checks.txt</a></li><li><a href="VERIFICATION.md">VERIFICATION.md</a></li></ul>
+<footer><a href="https://github.com/GhoulRabbit/single-codegree-densities-four/blob/v2.0/README.md">Notes and verification</a> · <a href="https://ghoulrabbit.github.io/zh/">论文总目</a></footer>
 </main></body></html>

@@ -1,3 +1,14 @@
+Version 2, exact realization
+distinct labels on A triples: 210 of 343
+reduced targets (denominators through 200), maximum T1 steps: (12231, 199)
+coarse alignment and marked roots, r = 3..12, P/Q = 1/4: 3750
+additional marked roots, r in {3,4,5,7,11}, Q = 1..8, all P: 74550
+two-color B roots, Q = 3..9: 18088
+permitted single-color edge transitions, Q = 3..9: 16232
+nonempty supports with interval lengths, cycle orders 1..12: 90036
+variable mark minimum tests, Q = 3..9: 3304
+All finite checks of the exact argument passed.
+Appendix A, version 1 checks
 local r=1 M=3: tested=8019, accepted=3807, weak/preserve/shift=(6318, 1944, 729)
 local r=2 M=3: tested=33534, accepted=10854, weak/preserve/shift=(12636, 3888, 1458)
 local r=3 M=3: tested=80919, accepted=25029, weak/preserve/shift=(18954, 5832, 2187)
